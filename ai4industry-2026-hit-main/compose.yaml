@@ -1,0 +1,30 @@
+name: ai4i-hit-9002
+services:
+  rag:
+    image: trantung2006/ai4industry-rag:final
+    pull_policy: missing
+    init: true
+    restart: unless-stopped
+    ports:
+      - "9002:8765"
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    volumes:
+      - cache:/cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/ready', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 240s
+volumes:
+  cache:
