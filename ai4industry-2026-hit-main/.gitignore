@@ -10,19 +10,6 @@ thi/assets/
 docs/btc/*.pdf
 Sample-AI4I-Hackathon.docx
 
-# Dữ liệu và tài liệu lưu nội bộ
-/docs/
-/thi/docs/
-/eval/*
-!/eval/question-bank-v1-1/
-/eval/question-bank-v1-1/*
-!/eval/question-bank-v1-1/check_math.py
-!/eval/question-bank-v1-1/validate_and_score.py
-/ocr/*
-!/ocr/so_sanh/
-/ocr/so_sanh/*
-!/ocr/so_sanh/score.py
-
 # Notebook thử nghiệm (không đẩy lên GitHub)
 thi/notebooks/
 *.ipynb
